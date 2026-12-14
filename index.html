@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesura · Size comparison</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap nav">
+    <div class="logo"><span aria-hidden="true"></span>mesura</div>
+    <div class="tools"><span class="local">Local demo</span><button id="reset">Reset</button></div>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Find your size across brands.</h1>
+        <p>Start with a label that fits. Compare the measurements behind it.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Category">
+        <button data-category="tops" aria-pressed="true">Tops</button>
+        <button data-category="bottoms" aria-pressed="false">Bottoms</button>
+        <button data-category="shoes" aria-pressed="false">Shoes</button>
+      </div>
+    </div>
+    <div class="workspace">
+      <section class="card reference">
+        <div class="eyebrow">01 &nbsp; / &nbsp; Your reference</div>
+        <h2>Field &amp; Form</h2>
+        <p id="item"></p>
+        <div id="sizes" role="group" aria-label="Your reference size"></div>
+        <div class="rule"></div>
+        <span id="measure"></span>
+        <strong id="source"></strong>
+        <small id="converted"></small>
+        <div class="ruler" aria-hidden="true"></div>
+      </section>
+      <section class="card comparison">
+        <div class="line"><div class="eyebrow">02 &nbsp; / &nbsp; Target chart</div>
+          <button id="toggle" aria-expanded="false" aria-controls="editor">Edit chart</button>
+        </div>
+        <h2>Studio Vale</h2>
+        <div id="editor" hidden>
+          <label for="raw">Size chart</label>
+          <p>Use pipes or tabs between cells. Keep the measurement and unit in the header.</p>
+          <textarea id="raw" spellcheck="false" rows="6" maxlength="8000"></textarea>
+          <div class="line"><button id="missing">Try missing units</button><button id="restore">Restore sample</button></div>
+        </div>
+        <div id="summary" role="status" aria-live="polite"></div>
+        <div id="bars"></div>
+        <div id="key"><span>Your reference</span><span>Target range</span></div>
+      </section>
+    </div>
+    <footer><span>Fictional size charts &nbsp; / &nbsp; Body measurements only</span>
+      <details>
+        <summary>How the comparison works</summary>
+        <p>Both charts convert to inches. Each candidate earns its shared width minus 5% of the distance between range centers. A tie or no overlap triggers review. Coverage measures how much of your reference range fits inside the selected band. It does not predict fit.</p>
+      </details>
+    </footer>
+  </main>
+</body>
+</html>
